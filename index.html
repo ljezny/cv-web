@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lukáš Ježný — Mobile & IoT Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent: #06b6d4;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --border: #334155;
+            --gradient-1: linear-gradient(135deg, #2563eb, #06b6d4);
+            --gradient-2: linear-gradient(135deg, #7c3aed, #2563eb);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.03;
+            background-image:
+                radial-gradient(circle at 25% 25%, var(--primary) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, var(--accent) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 64px;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-glow-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        /* Avatar area */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 340px;
+            height: 340px;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: var(--gradient-1) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .avatar-inner {
+            position: absolute;
+            inset: 16px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 4rem;
+        }
+
+        .avatar-initials {
+            font-weight: 800;
+            font-size: 5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .floating-tag {
+            position: absolute;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-tag:nth-child(2) {
+            top: 10%;
+            right: -20px;
+            animation-delay: -1s;
+        }
+
+        .floating-tag:nth-child(3) {
+            bottom: 15%;
+            left: -30px;
+            animation-delay: -3s;
+        }
+
+        .floating-tag:nth-child(4) {
+            bottom: 5%;
+            right: -10px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--bg-card-hover);
+            color: var(--text);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Section */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.1);
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(37, 99, 235, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 16px;
+        }
+
+        .skill-tag {
+            padding: 4px 12px;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--primary-light);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 48px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -40px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--primary);
+            z-index: 1;
+        }
+
+        .timeline-item:first-child .timeline-dot {
+            background: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .timeline-period {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 4px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .timeline-company {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.1);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .project-icon {
+            font-size: 2rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .project-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .project-link:hover {
+            color: var(--primary-light);
+        }
+
+        .project-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-lang {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .lang-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .lang-dot.swift { background: #F05138; }
+        .lang-dot.cpp { background: #00599C; }
+        .lang-dot.ts { background: #3178C6; }
+        .lang-dot.objc { background: #438EFF; }
+
+        .project-stars {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Education */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+            gap: 20px;
+        }
+
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .edu-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .edu-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: rgba(37, 99, 235, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .edu-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .edu-info .school {
+            color: var(--primary-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .edu-info .desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        .footer-copy {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .fade-in:nth-child(2) { animation-delay: 0.1s; }
+        .fade-in:nth-child(3) { animation-delay: 0.15s; }
+        .fade-in:nth-child(4) { animation-delay: 0.2s; }
+        .fade-in:nth-child(5) { animation-delay: 0.25s; }
+        .fade-in:nth-child(6) { animation-delay: 0.3s; }
+
+        /* Mobile hamburger */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                max-width: 100%;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .avatar-wrapper {
+                width: 240px;
+                height: 240px;
+            }
+
+            .avatar-initials {
+                font-size: 3.5rem;
+            }
+
+            .floating-tag {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .skills-grid, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <nav>
+        <div class="container">
+            <div class="nav-logo">LJ</div>
+            <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+            <ul class="nav-links">
+                <li><a href="#about">O mně</a></li>
+                <li><a href="#skills">Dovednosti</a></li>
+                <li><a href="#experience">Zkušenosti</a></li>
+                <li><a href="#projects">Projekty</a></li>
+                <li><a href="#education">Vzdělání</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-glow"></div>
+        <div class="hero-glow-2"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        Dostupný pro spolupráci
+                    </div>
+                    <h1>Lukáš<br><span class="gradient">Ježný</span></h1>
+                    <p class="hero-subtitle">
+                        Mobile & IoT Developer se sídlem ve Zlíně. Specializuji se na vývoj iOS aplikací,
+                        IoT řešení a integraci s Apple HomeKit.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com/ljezny" target="_blank" class="social-link" title="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://twitter.com/ljezny" target="_blank" class="social-link" title="Twitter/X">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://www.behance.net/ljezny" target="_blank" class="social-link" title="Behance">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93-.28.55-.67 1-1.16 1.35-.48.348-1.05.6-1.67.767-.66.165-1.32.248-2.004.248H0V4.51h6.938v-.007zM6.545 10.16c.6 0 1.094-.15 1.457-.44.364-.296.546-.742.546-1.34 0-.344-.06-.625-.18-.85-.12-.22-.29-.39-.5-.51-.21-.12-.45-.2-.72-.24-.27-.04-.56-.06-.86-.06H3.22v3.44h3.33zm.12 5.32c.33 0 .637-.03.93-.1.29-.067.55-.18.76-.33.21-.15.38-.35.49-.6.12-.25.18-.57.18-.96 0-.75-.21-1.29-.64-1.62-.43-.33-.99-.5-1.69-.5H3.22v4.11h3.45zM15.4 13.12c.23.46.6.84 1.1 1.08.46.22.97.33 1.52.33.6 0 1.1-.12 1.52-.36.42-.25.7-.56.83-.94h2.76c-.4 1.24-1.05 2.13-1.93 2.67-.87.54-1.93.81-3.18.81-.86 0-1.65-.14-2.36-.43-.71-.29-1.32-.7-1.82-1.23-.5-.52-.9-1.15-1.17-1.87-.27-.72-.41-1.52-.41-2.4 0-.85.14-1.63.42-2.36.28-.73.67-1.36 1.18-1.89.5-.53 1.1-.95 1.8-1.25.7-.3 1.47-.45 2.33-.45.94 0 1.76.18 2.46.55.7.37 1.28.87 1.73 1.52.45.65.78 1.4.96 2.24.18.85.24 1.75.16 2.71h-8.24c-.01.56.12 1.13.35 1.6zm4.4-5.73c-.35-.38-.84-.58-1.49-.58-.43 0-.79.08-1.07.23-.28.16-.5.36-.66.58-.17.23-.28.47-.34.72-.06.25-.1.47-.11.66h5.13c-.1-.68-.37-1.24-.71-1.61h-.75zM14.78 4.63h5.72v1.31h-5.72V4.63z"/></svg>
+                        </a>
+                        <a href="mailto:ljezny@gmail.com" class="social-link" title="Email">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Publikovaných aplikací</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">13+</div>
+                            <div class="stat-label">Open source projektů</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">57</div>
+                            <div class="stat-label">GitHub Stars</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="avatar-wrapper">
+                        <div class="avatar-ring"></div>
+                        <div class="floating-tag" style="top: 10%; right: -20px;">Swift</div>
+                        <div class="floating-tag" style="bottom: 20%; left: -30px;">HomeKit</div>
+                        <div class="floating-tag" style="bottom: 0%; right: -10px;">IoT</div>
+                        <div class="avatar-inner">
+                            <span class="avatar-initials">LJ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Dovednosti</div>
+                <h2 class="section-title">Technologie & Expertíza</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">&#128241;</div>
+                    <h3>Mobilní vývoj</h3>
+                    <p>Nativní vývoj aplikací pro iOS, iPadOS a tvOS s bohatými zkušenostmi od jednoduchých utilit po komplexní IoT řešení.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Swift</span>
+                        <span class="skill-tag">Objective-C</span>
+                        <span class="skill-tag">UIKit</span>
+                        <span class="skill-tag">SwiftUI</span>
+                        <span class="skill-tag">tvOS</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">&#127968;</div>
+                    <h3>IoT & Chytrá domácnost</h3>
+                    <p>Integrace hardwarových zařízení s Apple HomeKit ekosystémem. Práce s Particle Photon mikrokontroléry a Homebridge pluginy.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Apple HomeKit</span>
+                        <span class="skill-tag">Homebridge</span>
+                        <span class="skill-tag">Particle</span>
+                        <span class="skill-tag">BLE</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">&#9881;&#65039;</div>
+                    <h3>Embedded & Firmware</h3>
+                    <p>Vývoj firmware pro mikrokontroléry, integrace komunikačních protokolů a propojení s cloudovými službami.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Particle Photon</span>
+                        <span class="skill-tag">HAP Protocol</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">&#128187;</div>
+                    <h3>Backend & Webové technologie</h3>
+                    <p>Vývoj serverových komponent, pluginů a API integrací pro propojení IoT zařízení s cloudovými platformami.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">REST API</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">&#127912;</div>
+                    <h3>Zpracování obrazu & videa</h3>
+                    <p>Real-time video efekty, fotografické filtry a OCR technologie integrované do mobilních aplikací.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Core Image</span>
+                        <span class="skill-tag">AVFoundation</span>
+                        <span class="skill-tag">OCR</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">&#128640;</div>
+                    <h3>App Store Publishing</h3>
+                    <p>Kompletní lifecycle publikace aplikací na App Store a Google Play, od návrhu přes vývoj po distribuci.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">App Store</span>
+                        <span class="skill-tag">Google Play</span>
+                        <span class="skill-tag">TestFlight</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" style="background: rgba(30, 41, 59, 0.3);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Zkušenosti</div>
+                <h2 class="section-title">Profesní kariéra</h2>
+            </div>
+            <div class="timeline fade-in">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">Současnost</div>
+                    <div class="timeline-title">Freelance Mobile & IoT Developer</div>
+                    <div class="timeline-company">OSVČ / Samostatná činnost &mdash; Zlín, Česká republika</div>
+                    <div class="timeline-desc">
+                        Vývoj mobilních aplikací pro iOS a tvOS, IoT řešení a integrací s Apple HomeKit.
+                        Spolupráce s <strong>Dalibor Farny</strong> na vývoji companion aplikace pro ručně vyráběné
+                        Nixie hodiny. Tvorba open source knihoven pro propojení mikrokontrolérů s Apple ekosystémem.
+                        Vývoj a publikace vlastních aplikací na App Store a Google Play.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">Předchozí pozice</div>
+                    <div class="timeline-title">Software Developer</div>
+                    <div class="timeline-company">PRIA</div>
+                    <div class="timeline-desc">
+                        Vývoj software a práce na firemních projektech. Získávání profesních zkušeností
+                        v oblasti softwarového inženýrství a týmové spolupráce.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Projekty</div>
+                <h2 class="section-title">Vybrané projekty</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <span class="project-icon">&#128348;</span>
+                    </div>
+                    <h3>Nixie Clocks</h3>
+                    <p>Companion aplikace pro Zen Nixie Clock od Dalibora Farného. Ovládání hodin přes Bluetooth, nastavení displeje a animací. Dostupná na iOS, Android a Apple TV.</p>
+                    <div class="project-meta">
+                        <span class="project-lang"><span class="lang-dot swift"></span>Swift</span>
+                        <span class="project-stars">iOS / Android / tvOS</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <span class="project-icon">&#9889;</span>
+                    </div>
+                    <h3>Particle-HAP</h3>
+                    <p>Open source knihovna pro propojení Particle Photon mikrokontrolérů s Apple HomeKit. Umožňuje vytvářet vlastní HomeKit příslušenství. Arctic Code Vault Contributor.</p>
+                    <div class="project-meta">
+                        <span class="project-lang"><span class="lang-dot cpp"></span>C++</span>
+                        <span class="project-stars">&#11088; 57 stars</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <span class="project-icon">&#127777;&#65039;</span>
+                    </div>
+                    <h3>MasterTherm Easy Control</h3>
+                    <p>Neoficiální iOS aplikace pro ovládání tepelných čerpadel MasterTherm. Intuitivní rozhraní pro monitoring a řízení vytápění.</p>
+                    <div class="project-meta">
+                        <span class="project-lang"><span class="lang-dot swift"></span>Swift</span>
+                        <span class="project-stars">App Store</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <span class="project-icon">&#127968;</span>
+                    </div>
+                    <h3>MasterTherm Homebridge Plugin</h3>
+                    <p>Homebridge plugin umožňující integraci tepelných čerpadel MasterTherm do Apple HomeKit prostřednictvím cloudového API.</p>
+                    <div class="project-meta">
+                        <span class="project-lang"><span class="lang-dot ts"></span>TypeScript</span>
+                        <span class="project-stars">Homebridge</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <span class="project-icon">&#127909;</span>
+                    </div>
+                    <h3>Instand: Video FX & Filters</h3>
+                    <p>Aplikace pro real-time HD video editaci s více než 15 unikátními filtry. Zpracování videa v reálném čase s možností okamžitého sdílení.</p>
+                    <div class="project-meta">
+                        <span class="project-lang"><span class="lang-dot swift"></span>Swift</span>
+                        <span class="project-stars">App Store</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <span class="project-icon">&#128250;</span>
+                    </div>
+                    <h3>Stream.cz pro Apple TV</h3>
+                    <p>Klientská aplikace pro streamovací službu Stream.cz optimalizovaná pro Apple TV. Přehrávání video obsahu na velké obrazovce.</p>
+                    <div class="project-meta">
+                        <span class="project-lang"><span class="lang-dot objc"></span>Objective-C</span>
+                        <span class="project-stars">tvOS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" style="background: rgba(30, 41, 59, 0.3);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Vzdělání</div>
+                <h2 class="section-title">Vzdělání</h2>
+            </div>
+            <div class="education-grid">
+                <div class="edu-card fade-in">
+                    <div class="edu-icon">&#127891;</div>
+                    <div class="edu-info">
+                        <h3>Informační technologie</h3>
+                        <div class="school">Vysoké učení technické v Brně (VUT)</div>
+                        <div class="desc">Studium informačních technologií na jedné z nejprestižnějších technických univerzit v České republice.</div>
+                    </div>
+                </div>
+                <div class="edu-card fade-in">
+                    <div class="edu-icon">&#128218;</div>
+                    <div class="edu-info">
+                        <h3>Střední průmyslová škola</h3>
+                        <div class="school">SPŠ Zlín</div>
+                        <div class="desc">Technické středoškolské vzdělání zaměřené na průmyslové technologie.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://github.com/ljezny" target="_blank">GitHub</a>
+                <a href="https://twitter.com/ljezny" target="_blank">Twitter/X</a>
+                <a href="https://www.behance.net/ljezny" target="_blank">Behance</a>
+                <a href="mailto:ljezny@gmail.com">Email</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 Lukáš Ježný &mdash; Zlín, Česká republika
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // No JS-based scroll animation needed — using pure CSS animations
+
+        // Close mobile nav on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
